@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KOMINFO PC IPNU IPPNU SKH - Gerbang Layanan Digital</title>
+    <meta name="description" content="Gerbang resmi KOMINFO PC IPNU IPPNU SKH - Akses cepat Google Drive, WhatsApp, Instagram">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #1e40af;
+            --secondary: #3b82f6;
+            --accent: #06b6d4;
+            --dark: #1f2937;
+            --light: #f8fafc;
+            --white: #ffffff;
+            --shadow: 0 20px 40px rgba(0,0,0,0.1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 50%, var(--accent) 100%);
+            min-height: 100vh;
+            color: var(--dark);
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* Header */
+        .header {
+            text-align: center;
+            padding: 40px 0;
+            color: white;
+        }
+
+        .logo {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .logo i {
+            font-size: 3.5rem;
+            background: rgba(255,255,255,0.25);
+            width: 90px;
+            height: 90px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            backdrop-filter: blur(15px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        .header h1 {
+            font-size: 2.8rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+            background: linear-gradient(135deg, #fff 0%, #e2e8f0 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            line-height: 1.2;
+        }
+
+        .header .subtitle {
+            font-size: 1.2rem;
+            opacity: 0.95;
+            font-weight: 400;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* Main Grid */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+            gap: 30px;
+            margin: 60px 0;
+        }
+
+        .service-card {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 24px;
+            padding: 45px 35px;
+            text-decoration: none;
+            color: inherit;
+            box-shadow: var(--shadow);
+            border: 1px solid rgba(255,255,255,0.2);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            position: relative;
+            overflow: hidden;
+            backdrop-filter: blur(10px);
+        }
+
+        .service-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 6px;
+            opacity: 0;
+            transition: all 0.3s ease;
+        }
+
+        .service-card:hover {
+            transform: translateY(-18px) scale(1.03);
+            box-shadow: 0 40px 80px rgba(0,0,0,0.25);
+            border-color: rgba(255,255,255,0.5);
+        }
+
+        .service-card:hover::before {
+            opacity: 1;
+        }
+
+        .service-icon {
+            font-size: 4.2rem;
+            margin-bottom: 28px;
+            display: block;
+            transition: transform 0.4s ease;
+        }
+
+        .service-card:hover .service-icon {
+            transform: scale(1.2) rotate(8deg);
+        }
+
+        .service-title {
+            font-size: 1.85rem;
+            font-weight: 600;
+            margin-bottom: 16px;
+            color: var(--dark);
+        }
+
+        .service-desc {
+            color: #64748b;
+            line-height: 1.7;
+            margin-bottom: 32px;
+            font-size: 1.02rem;
+        }
+
+        .service-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            padding: 16px 32px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            border-radius: 50px;
+            font-weight: 500;
+            font-size: 1.02rem;
+            text-decoration: none;
+            box-shadow: 0 12px 35px rgba(30, 64, 175, 0.4);
+            transition: all 0.3s ease;
+            border: none;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .service-btn::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            background: rgba(255,255,255,0.3);
+            border-radius: 50%;
+            transform: translate(-50%, -50%);
+            transition: width 0.6s, height 0.6s;
+        }
+
+        .service-btn:hover::after {
+            width: 300px;
+            height: 300px;
+        }
+
+        .service-btn:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 25px 50px rgba(30, 64, 175, 0.6);
+        }
+
+        /* Service Colors */
+        .drive .service-icon { color: #4285f4; }
+        .drive::before { background: linear-gradient(90deg, #4285f4, #34a853, #fbbc05, #ea4335); }
+        .drive .service-btn { background: linear-gradient(135deg, #4285f4, #3367d6); }
+
+        .whatsapp .service-icon { color: #25d366; }
+        .whatsapp::before { background: linear-gradient(90deg, #25d366, #128c7e); }
+        .whatsapp .service-btn { background: linear-gradient(135deg, #25d366, #128c7e); }
+
+        .instagram .service-icon {
+            background: linear-gradient(45deg, #f09433 0%,#e6683c 25%,#dc2743 50%,#cc2366 75%,#bc1888 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .instagram::before { background: linear-gradient(90deg, #f09433, #e6683c, #dc2743); }
+        .instagram .service-btn { background: linear-gradient(135deg, #f09433, #e6683c); }
+
+        /* Footer */
+        .footer {
+            text-align: center;
+            padding: 50px 0;
+            color: rgba(255,255,255,0.92);
+            border-top: 1px solid rgba(255,255,255,0.15);
+            margin-top: 80px;
+        }
+
+        .footer h3 {
+            font-size: 1.3rem;
+            font-weight: 600;
+            margin-bottom: 12px;
+            background: linear-gradient(135deg, #fff 0%, #f1f5f9 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .footer p {
+            font-size: 0.98rem;
+            opacity: 0.9;
+            margin-bottom: 8px;
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(50px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .service-card {
+            animation: fadeInUp 0.9s ease forwards;
+            opacity: 0;
+        }
+
+        .service-card:nth-child(1) { animation-delay: 0.3s; }
+        .service-card:nth-child(2) { animation-delay: 0.5s; }
+        .service-card:nth-child(3) { animation-delay: 0.7s; }
+
+        /* Ripple Effect */
+        .ripple {
+            position: absolute;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.6);
+            transform: scale(0);
+            animation: ripple-animation 0.7s linear;
+            pointer-events: none;
+        }
+
+        @keyframes ripple-animation {
+            to {
+                transform: scale(4);
+                opacity: 0;
+            }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .header h1 { font-size: 2.3rem; }
+            .services-grid { 
+                grid-template-columns: 1fr; 
+                gap: 28px;
+                margin: 40px 0;
+            }
+            .service-card { padding: 40px 28px; }
+            .service-icon { font-size: 3.8rem; }
+            .logo i { font-size: 3rem; width: 80px; height: 80px; }
+        }
+
+        @media (max-width: 480px) {
+            .container { padding: 15px; }
+            .header { padding: 30px 0; }
+            .header h1 { font-size: 2rem; }
+            .logo i { font-size: 2.7rem; width: 70px; height: 70px; }
+            .service-card { padding: 35px 25px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="logo">
+                <i class="fas fa-satellite-dish"></i>
+                <div>
+                    <h1>KOMINFO PC IPNU IPPNU SKH</h1>
+                    <p class="subtitle">Gerbang Layanan Digital Resmi PC IPNU IPPNU SKH</p>
+                </div>
+            </div>
+        </header>
+
+        <!-- Services -->
+        <div class="services-grid">
+            <a href="https://drive.google.com" target="_blank" class="service-card drive">
+                <i class="fab fa-google-drive service-icon"></i>
+                <h3 class="service-title">Google Drive</h3>
+                <p class="service-desc">Arsip dokumen resmi SKH, materi rapat PC IPNU IPPNU, dan file organisasi tersimpan aman</p>
+                <div class="service-btn">
+                    <i class="fas fa-arrow-up-right-from-square"></i>
+                    Masuk Drive
+                </div>
+            </a>
+
+            <a href="https://chat.whatsapp.com/BbxKUav9KjZ172LeQXHouW?mode=gi_t" target="_blank" class="service-card whatsapp">
+                <i class="fab fa-whatsapp service-icon"></i>
+                <h3 class="service-title">WhatsApp Web</h3>
+                <p class="service-desc">Grup koordinasi PC IPNU IPPNU SKH, komunikasi internal, dan update kegiatan real-time</p>
+                <div class="service-btn">
+                    <i class="fas fa-arrow-up-right-from-square"></i>
+                    Buka WhatsApp
+                </div>
+            </a>
+
+            <a href="https://www.instagram.com/ipnuippnusukoharjo?igsh=MTFxNmEwZ3Q4emlkag==" target="_blank" class="service-card instagram">
+                <i class="fab fa-instagram service-icon"></i>
+                <h3 class="service-title">Instagram</h3>
+                <p class="service-desc">Publikasi kegiatan PC IPNU IPPNU SKH, informasi resmi, dan jaringan anggota nasional</p>
+                <div class="service-btn">
+                    <i class="fas fa-arrow-up-right-from-square"></i>
+                    Buka Instagram
+                </div>
+            </a>
+        </div>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <h3>KOMINFO PC IPNU IPPNU SKH</h3>
+            <p>DEPARTEMEN KOMINFO • PC IPNU IPPNU SKH</p>
+            <p>Gerbang Digital Resmi • Sistem Komunikasi & Humas</p>
+        </footer>
+    </div>
+
+    <script>
+        // Ripple Effect Premium
+        document.querySelectorAll('.service-card').forEach(card => {
+            card.addEventListener('click', function(e) {
+                const rect = this.getBoundingClientRect();
+                const size = Math.max(rect.width, rect.height);
+                const x = e.clientX - rect.left - size / 2;
+                const y = e.clientY - rect.top - size / 2;
+
+                const ripple = document.createElement('span');
+                ripple.classList.add('ripple');
+                ripple.style.width = ripple.style.height = size + 'px';
+                ripple.style.left = x + 'px';
+                ripple.style.top = y + 'px';
+                
+                this.appendChild(ripple);
+                
+                setTimeout(() => ripple.remove(), 700);
+            });
+        });
+
+        // SEO & Performance
+        if ('serviceWorker' in navigator) {
+            navigator.serviceWorker.register('data:text/javascript;base64,' + btoa(''));
+        }
+
+        // Smooth Scroll & Animations
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.animationPlayState = 'running';
+                }
+            });
+        }, { threshold: 0.1 });
+
+        document.querySelectorAll('.service-card').forEach(el => {
+            observer.observe(el);
+        });
+
+        // Title Animation
+        document.title = 'KOMINFO PC IPNU IPPNU SKH';
+    </script>
+</body>
+</html>
